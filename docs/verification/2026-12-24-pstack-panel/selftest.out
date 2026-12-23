@@ -1,0 +1,891 @@
+canal-gates verification
+started=2026-12-23T18:54:10.864Z
+node=v25.5.0
+cwd=/Users/code/Desktop/Project/dsh-plugins/canal-gates
+
+
+$ node --check index.mjs
+
+[PASS] node --check index.mjs: exit=0
+
+$ node --check client.js
+
+[PASS] node --check client.js: exit=0
+
+$ node import index.mjs
+import ok
+
+[PASS] node import index.mjs: exit=0
+
+$ selftest/smoke.mjs
+PASS 预设 orm-readonly 拦 apply_patch
+PASS 预设 tmpl-keep-rm 拦 bash 删模板
+PASS 预设 tmpl-keep-patch 拦 patch 删模板
+PASS patch 正文只是提到 rm 模板不误伤 — [canal-gates:read-before-patch] 改代码前先用 r
+PASS 预设 no-test-files 拦 _test.go
+PASS 未验证 commit 被拒
+PASS 只有 go vet 仍拒 commit（vet 不算验收）
+PASS go run 后 commit 转审批(ask)
+PASS go run 后 git add 仍转审批
+PASS go run 后 git push 仍转审批
+PASS 非 canal 仓库不受 canal 规则影响
+PASS 只改文档 → 不要求验证（prove-it-works 只针对 Go/DDL 改动）
+PASS 改了 Go 没验证 → 回合门禁续步（预设文案，不是不变式） — 请按顺序完成以下续步任务：
+1. 本轮改了 Go/DDL 但没有真实 go run。编译、g
+PASS go vet 不算验收（ERR-026～031）→ 仍续步 — steers=2 last=[canal-gates] 请按顺序完成以下续步任务：
+PASS echo 文本里的 go run 不算真实验证 → 仍续步
+PASS 续步达到 maxSteersPerTurn=5
+PASS 达到续步上限后不死循环
+PASS 真实 go run 命令段后 → 不再续步
+PASS 系统提示注入规则摘要（动态 text 函数）
+PASS /gates 报告含预设与统计 — • 预设 canal；规则 11 条（自定义 0）
+PASS disableRules 后 git add 不再转审批
+PASS 其余预设仍在（commit 未验证仍拒）
+PASS 自定义规则 no-touch-docs 生效
+PASS /gates 显示停用与自定义数 — • 回合门禁 开（验证正则 /^(?:cd\s+(?:"[^"]+"|'[^']+'|[^\s;|]+)\s*&&\s*)?(?:[A-Za-z_][A-Za-z0-9_]*=(?:"[^"]*"|'[^']*'|\$\([^)]*\)|[^\s;&|]+)\s+)*(?:\S+/)?go\s+run(?:\s+[^;|\n]*)?$/，改动路径 /\.(go|go\.mod|sql)$/，每回合最多续 5 次）
+PASS preset none 时 canal 预设规则不生效，但 pstack 通用层仍拦未验证 commit — [canal-gates:verify-before-commit] 本轮没有真实验证证据（go r
+PASS preset none 时自定义规则生效
+PASS 静音前：tmpl-keep-rm 拦
+PASS /gates off tmpl-keep-rm 返回确认
+PASS 静音后：同一调用放行
+PASS 其他规则仍在（commit 未验证仍拒）
+PASS /gates on <id> 后恢复拦截
+PASS /gates off 全部静音：commit 放行
+PASS /gates off 全部静音：回合门禁不续步
+PASS /gates on 全部恢复
+PASS 静音状态写入 state.json
+PASS 重载后静音仍生效（read-before-patch 已静音）
+PASS 重载后 /gates on：未 read 过仍拒
+PASS client.js 不再内嵌任何项目的预设目录（预设从项目 .gate/presets/ 经 Host 返回）
+PASS 不再注册 webserver/index-inject 或 tapIndex 注入（Desktop 的 boot 表只在 Host 启动时收集一次）
+PASS 无覆盖时续步用预设任务（不是 schema 默认文案） — 请按顺序完成以下续步任务：
+1. 本轮改了 Go/DDL 但没有真实 g
+PASS 单键覆盖 maxSteersPerTurn：预设任务与其余键保留
+PASS 旧 message 配置迁移为单条续步任务
+PASS 字符串 tasks 兼容：按编号和配置顺序一起发送
+PASS 结构化 tasks：停用项不发给模型，启用项重排编号并保持顺序 — [canal-gates] 请按顺序完成以下续步任务：
+1. 先跑真实验证
+2. 再检查证据并清理
+（本轮改动：/var/folders/fm/0wrb45y50z5884wkm1s328g80000gn/T/canal-gates-fx-
+PASS 全部任务被停用时给非空兜底提醒而不发空清单
+PASS 用户关闭回合门禁 → 不续步
+PASS 注册了 gates_test / gates_add 两个工具
+PASS gates_test：未验证的提交命令命中 verify-before-commit（标前置条件） — 会被拦（3 条命中，第一条生效）：
+PASS gates_test：_test.go 命中 no-test-files
+PASS gates_test：读文件不被拦
+PASS gates_test：patch 往 sys/orm 加文件命中 orm-readonly（pstack 通用层的 pstack-first 排在前面） — ["read-before-patch","orm-readonly"]
+PASS gates_add dryRun：id/reason 不合法 → 列出错误
+PASS gates_add dryRun：与预设重名 → 拒
+PASS gates_add dryRun：非法正则 → 指出字段
+PASS gates_add dryRun：合法 → 返回整理后的草稿，不保存
+PASS gates_add 保存：写进项目 .gate/config.json（不走 profile） — 已保存并生效（仅当前项目）：invariant `inv-no-makefile`
+写入 /Users/code/Desktop/Project/canal/.gate/config.json
+想撤回：面板里删除，或用 disableRules。
+PASS gates_add dryRun：没有任何匹配条件 → 拒（否则拦所有调用）
+PASS 热生效初始：预设 tmpl-keep-rm 拦
+PASS 改文件后：停用的规则立即不生效（同一插件实例）
+PASS 改文件后：新增规则立即生效
+PASS 系统提示摘要随文件更新（每次组装读最新配置）
+PASS 项目文件 turnGate.enabled=false：回合门禁关闭
+PASS 门禁开启：自动注入自定义约束（没有独立 hint 开关）
+PASS canal 预设自带 pstack 约束：会话 cwd 没有 SKILL.md 时也自动注入
+PASS canal 预设包的 constraints.mjs 与 canal 仓库 pstack SKILL.md 同步（canal 项目自己的同步工具 tools/sync-pstack-constraints.mjs）
+PASS 会话 cwd 有 pstack SKILL.md：全文自动注入系统提示
+PASS pstack section interpolate:false（原文里的 {{}} 不会被插值）
+PASS pstack 文件改后按 mtime/size 重读（不缓存旧约束）
+PASS 门禁全关但装了 pstack → 仍注入 pstack 约束（通用层，与规则/门禁无关） — ## canal-gates — 门禁约束：pstack 开发约束、按提示词注入的 pstack 能力、工具规则与自定义约束
+### 工具规则（命中即拦；rea
+PASS 纯空项目 → 只有「提示词约定」这一条（默认开，任何项目都逐条对照原话），没有规则/pstack — ## canal-gates — 门禁约束：pstack 开发约束、按提示词注入的 pstack 能力、工具规则与自定义约束
+- 提示词约定（硬约束）：用户这条
+PASS 预设每条不变式都锚定当前项目（cwdPattern = ^{{project}}$，不写死绝对路径）
+PASS 预设里没有写死任何机器相关的绝对项目路径
+PASS 没加载 canal 预设的项目：不被 canal 专属不变式误续步（预设跟项目走）
+PASS 对照：同一项目加载 canal 预设后，改 sys/orm 被 inv-orm-untouched 抓到 — - inv-orm-untouched：sys/orm 不许改动（git status -- sys/orm 有输出）。还原它。（1 处，如： M sys/orm/a.go）
+PASS 对照：本项目自定义不变式（无需 cwdPattern）仍会抓到 missing
+PASS agent/pre-step 监听是瀑布透传（返回 next()）
+PASS 每个提示词：必用原则全文注入
+PASS 按提示词命中：设计/架构 → architect + exhaust-the-design-space 全文，并标明命中规则
+PASS 调试日志记录提示词与命中能力 — [canal-gates:debug] pstack mode=auto prompt="设计登录流程的架构方案" matched=architect←设计 / 架构 / 重构 / 新增功能,principle-exhaust-the-design-space←设计 / 架构 / 重构 / 新增功能
+PASS 其余能力只注入一行索引（全文不出现）
+PASS 注入原文带 Claude Code 适配说明的免责
+PASS 换一条提示词：按新内容重新匹配（修 bug / 反复 → fix-root-causes、correct）
+PASS 自己的续步（[canal-gates] 开头）不算提示词，不覆盖匹配
+PASS 非 user 来源的消息不算提示词
+PASS 缺少 source.kind 的消息也不覆盖用户提示词
+PASS agent/inbox/inserted 也记录提示词（用户提交时），并重新匹配
+PASS 误匹配样例：preview / debugger 不命中 review / bug
+PASS 不命中：只保留必用原则与其余能力索引
+PASS 不命中会清掉上一条命中能力的全文
+PASS 调试日志也记录不命中，便于排查分配 — [canal-gates:debug] pstack mode=auto prompt="今天天气怎么样" matched=(none)
+PASS pstackMode=index：有待命中能力时也只注入索引
+PASS pstackMode=off（改项目文件热生效）：有待命中能力时也不注入，pstack 约束入口仍在
+PASS preset none：只注入自己的规则，不注入 canal 预设的规则 — ## canal-gates — 门禁约束：pstack 开发约束、按提示词注入的 pstack 能力、工具规则与自定义约束
+### 工具规则（命中即拦；reason 是修法）
+- only [deny]：x
+- 提示词约定（硬约束）：用户
+PASS canal 预设包的 skills/index.mjs 覆盖 upstream 全部能力（canal 项目自己的同步工具 tools/sync-pstack-skills.mjs） — 60/60
+PASS 映射：设计登录架构
+PASS 映射：这是一次大改动，需要分阶段规划路线
+PASS 映射：这个报错需要调试
+PASS 映射：这个错误又犯了，再次纠正
+PASS 映射：请审查并精简这段代码
+PASS 映射：并发竞态需要幂等
+PASS 映射：性能压测与 latency 测量
+PASS 映射：评估影响面，是否会破坏别的模块
+PASS 映射：测试与验收
+PASS 映射：上下文太长需要压缩
+PASS 映射：写 README 文档说明
+PASS 映射：并行子代理分发
+PASS 映射：please review the architecture
+PASS 映射：verification is required
+PASS 映射：reviewing this code
+PASS 误匹配反例：this is perfect
+PASS 误匹配反例：打开上下文菜单
+PASS 误匹配反例：open context menu
+PASS 误匹配反例：并行处理 HTTP 请求
+PASS 误匹配反例：清理 /tmp 缓存
+PASS 误匹配反例：不要新增功能，只改文案
+PASS 误匹配反例：Please preview the debugger output
+PASS 重叠能力：必用原则全文只出现一次，命中项不进其余索引
+PASS 回合约定注册动态上下文 canal-gates:turn-contract
+PASS 回合开始前上下文包含全部约定及验收方式
+PASS cwdPattern 不匹配时不注入本回合约定
+PASS cwdPattern 命中时才注入本回合约定
+PASS 未做前置监测：write 在执行前被 beforeEdit 约定拒绝 — [canal-gates:tc-tool] 回合开始约定的前置监测未完成：改代码前先读监测文件（请先成功执行 工具 read 且 路径 /monitor\.json$/，再改代码）
+PASS 读了无关文件不算完成监测
+PASS 完成前置监测后允许改代码
+PASS 按序完成后回合可正常结束（tg.enabled=false 也能独立跑 turnChecks）
+PASS /gates 报告列出回合约定与验收统计 — • 回合约定 1 条；上次验收 2:54:15 AM 全部完成
+PASS beforeEdit=false 不在改前硬拦
+PASS beforeEdit=false 回合末未完成 → 续步点名约定 — [canal-gates] 回合约定未全部完成，不能结束本回合。请补齐后重新结束：
+1. [tc-review] 回合内必须读一次规范
+   未完成原因：未在本回合内成功完成：工具 read 且 路径 /SPEC\.md$/
+（第 1/2 次提醒）
+PASS 补做工具约定后放行
+PASS 命令与语言约束同时未完成 → 一次列全两项
+PASS 命令已完成只剩语言约束未满足 → 只点名 tc-lang 并达到续步上限
+PASS 达到 maxSteersPerTurn=2 后不死循环
+PASS 下一回合给出语言约束证据后不再续步
+PASS /gates 显示回合约定条数与上次验收结果 — • 回合约定 2 条；上次验收 2:54:15 AM 全部完成
+PASS 静音 tc-lang 后它不再导致续步（只剩 tc-cmd 未完成）
+PASS 剩余约定完成后静音项不再阻塞结束
+PASS 纯提示型语言约束注入且不无限续步
+PASS 加固①：go run 退出码 1（isError=false）不算验证 → 回合仍续步 — [canal-gates] 请按顺序完成以下续步任务：
+1. 本轮改了 Go/DDL 但没有真实 go run。编译、go vet 都不算验收：按 pstack
+PASS 加固①：失败的 go run 也不满足 verify-before-commit 前置 — [canal-gates:verify-before-commit] 本轮没有真实验证证据（go run；go vet 不算验收）。先用临时 GOCACHE 跑真实验证并贴出结果，再提交（pstack §4）。
+PASS 加固①：糊弄命令不算验证（go run /tmp/x.go; echo ok） — go run /tmp/x.go; echo ok steered=1
+PASS 加固①：糊弄命令不算验证（go run /tmp/x.go || echo ok） — go run /tmp/x.go || echo ok steered=1
+PASS 加固①：糊弄命令不算验证（go run /tmp/x.go | cat） — go run /tmp/x.go | cat steered=1
+PASS 加固①：糊弄命令不算验证（go run /tmp/x.go &） — go run /tmp/x.go & steered=1
+PASS 加固①：糊弄命令不算验证（echo "go run /tmp/x.go"） — echo "go run /tmp/x.go" steered=1
+PASS 加固①：糊弄命令不算验证（true && go run /tmp/x.go） — true && go run /tmp/x.go steered=1
+PASS 加固①：cd && 环境变量绝对路径 go run 2>&1 退出码 0 → 正常放行
+PASS 加固③：bash 重定向写 _test.go 被 no-test-files 拦 — [canal-gates:no-test-files] 仓库不留 _test.go；验收必须用真实 go run 程序（pstack §4）。
+PASS 加固③：bash 只读 _test.go 不误伤
+PASS 加固③：bash 追加写 sys/orm 被 orm-readonly 拦 — [canal-gates:orm-readonly] sys/orm 源码只读（已设计好的基础，不删改/重写；AGENTS.md）。要在它之上扩展就去 events/ 或 apps/。
+PASS 加固③：bash heredoc 新增 meta.Raw 被 no-raw-dml 拦 — [canal-gates:no-raw-dml] DML 只走 ORM 链，不用 expr.Raw/meta.Raw，不手写 SQL（AGENTS.md）。其他手写 SQL 需领域评审。
+PASS 加固③：bash sed -i 改未 read 已存在文件被 read-before-patch 拦 — [canal-gates:read-before-patch] 改代码前先用 read 读过目标文件（pstack §6）。
+PASS 加固③：读过目标文件后 bash 修改放行
+PASS 加固③：bash heredoc 写 .ts 在 beforeEdit 监测前被拦 — [canal-gates:pre-mon] 回合开始约定的前置监测未完成：改前先做监测（请先成功执行 工具 read 且 路径 /mon\.json$/，再改代码）
+PASS 加固③：做完监测后 bash heredoc 写 .ts 放行
+PASS 加固③：bash 写 .ts 计入未验证改动 → 回合门禁续步 — ["[canal-gates] 请按顺序完成以下续步任务：\n1. 本轮改了 Go/DDL 但没有真实 go run。编译、go vet 都不算验收：按 pstack §4 在仓库外写真实探针，用临时 GOCACHE 跑 go run 并贴出结果，再结束。\n（本轮改动：/var/folders/fm/0wrb45y50z5884wkm1s328g80000gn/T/canal-gates-hard.I3AneI/x.ts；第 1/2 次提醒）"]
+PASS 加固②：禁止 agent 写门禁静音状态文件 — [canal-gates:gates-self-protect] 静音状态文件只能由用户在输入框用 /gates 修改，agent 不得改写门禁静音状态
+PASS 加固②：禁止整文件覆盖 profile cordis.patch.yml
+PASS 加固②：禁止在 cordis.patch.yml 新增 disableRules
+PASS 加固②：禁止 bash sed 改 cordis.patch.yml 关 preset
+PASS 加固②回归：读取静音文件的复合命令不误伤 —  | 
+PASS 加固②：正常读取 patch 与非门禁 edit 不误伤
+PASS 加固②：protectGates=false 可显式关闭自保护
+PASS 加固②：用户 /gates off 命令不受自保护影响
+PASS 项目初始化：有 pstack 的项目也种 preset:none（不替用户选预设） — {"preset":"none","pstackMode":"auto","protectGates":true,"failOpen":true,"log":true}
+PASS 项目初始化：普通项目种 preset:none（空门禁，不逼新项目跑 go run） — {"preset":"none","pstackMode":"auto","protectGates":true,"failOpen":true,"log":true}
+PASS 项目初始化：种子文件干净（无空数组/空对象噪声） — {"preset":"none","pstackMode":"auto","protectGates":true,"failOpen":true,"log":true}
+PASS 项目隔离：A 项目的规则在 A 生效 — [canal-gates:only-a] 只在 A
+PASS 项目隔离：同一条命令在 B 项目不被 A 的规则约束
+PASS 改文件热生效：删掉规则后同一调用立即放行
+PASS 旧配置迁移：自定义规则与 failOpen:false 搬进项目文件 — {"preset":"none","rules":[{"id":"legacy-rule","enabled":true,"tools":["bash"],"commandPattern":"^echo legacy$","requiresScope":"turn","applyToDelete":false,"requiresSamePath":false,"action":"deny","reason":"旧规则"}],"pstackMode":"auto","protectGates":true,"failOpen":false,"log":true}
+PASS 旧配置迁移：Schema 默认值不覆盖种子（preset 仍是 none） — none
+PASS .gate 目录在、文件没了 → 补写种子
+PASS 非 canal 项目误选 canal 预设：预设规则不生效（缺标志文件）
+PASS 非 canal 项目：自己的自定义规则照常生效 — [canal-gates:mine] 自己的规则
+PASS 真 canal 项目（有标志）：canal 预设规则生效 — [canal-gates:tmpl-keep-rm] dev/tmpl/tmpl.go.tmpl 必须存在且不可删（生成器模板；AGENTS.md）。
+PASS 非 canal 项目误选 canal 预设：回合末不被 canal 不变式误续步
+PASS 注册了 fs/write-intent 与 fs/edit-intent 守卫
+PASS fs/write-intent：往 sys/orm 写文件被 orm-readonly 拦（不经过 write 工具） — [canal-gates:orm-readonly] sys/orm 源码只读（已设计好的基础，不删改/重写；AGENTS.md）。要在它之上扩展就去 even
+PASS fs 拒绝带结构化标记（canalGates.layer=fs-intent）
+PASS fs/edit-intent：改 sys/orm 既有文件同样被拦 — [canal-gates:orm-readonly] sys/orm 源码只读（已设计好的基础，不删改/重写；AGENT
+PASS fs/write-intent：正常路径放行并委托 next()
+PASS fs/write-intent：写门禁静音状态文件被自保护拦 — [canal-gates:gates-self-protect] 静音状态文件只能由用户在输入框用 /gates 修改，
+PASS /gates off all：fs 层守卫同步放行
+PASS fs 守卫拿不到会话 cwd 时不猜项目，放行下游
+PASS fs 守卫遇到无路径 target 放行下游
+PASS 缺标志：预设不生效
+PASS 补上标志文件：不用重载，下一次判定预设立即生效（pstack 通用层同步激活，pstack-first 先命中也算） — [canal-gates:pstack-first] 开发前先读 pstack：用 skill 工具加载 pstack，或 read .agents/skills/pstack/SKILL.md（pstack §4）。
+PASS 删掉标志文件：预设立即失效
+PASS 无预设：bash 写 .json 不被 beforeEdit 拦（它不是代码）
+PASS 无预设：write 工具写 .go 仍被 beforeEdit 拦（未做监测）
+PASS 有 modifyPathPattern：bash sed 改 .go 被 beforeEdit 拦
+PASS 有 modifyPathPattern：bash 写 .json 仍不被拦
+PASS pstack 通用层：preset none 也注入项目自带的 pstack 约束
+PASS pstack 通用层：preset none 也注入能力索引（扫项目 pstack/upstream/skills）
+PASS pstack 通用层：没有预设规则时不出现 canal 规则
+PASS /gates preset：列出本项目(0)与可安装(canal)
+PASS /gates preset add：复制预设包并选中
+PASS /gates preset add：缺 requiresMarker 时明确告知不会生效
+PASS /gates preset add：拒绝非法 id
+PASS /gates preset add：源不存在时报错
+PASS gates_add 语义自检：坏草稿（bash 的 rm 配 pathPattern）拦不住示例 → 报错
+PASS gates_add 语义自检：给出具体修正建议（bash 要用 commandPattern）
+PASS gates_add 语义自检：好草稿 → 起草并标注「已验证能拦住示例」
+PASS gates_add 没给 example → 明确提示未验证
+PASS gates_add 语义自检：tools 不含示例工具 → 报错并指出 tools 限定
+PASS gates_add 保存成功回显也带验证结论
+PASS gates_add 保存写进项目文件
+PASS gates_edit list：列出自定义规则并说明预设只能停用
+PASS gates_edit update dryRun：展示修改前后 + 验证结论
+PASS gates_edit update 保存：只改传入字段，tools/id 保持不变
+PASS gates_edit update 后新命令立即被拦（热生效）
+PASS gates_edit update 语义自检：改坏后拦不住示例 → 拒绝
+PASS gates_edit update 预设规则 → 拒绝并指引 — orm-readonly 是预设规则，不能直接改；要改它：用 disableRules 停用，再 add 一条同 id 的自定义规则。
+PASS gates_edit remove 预设规则 → 拒绝并指引 disableRules — orm-readonly 是预设规则，不能删除；要让它不生效请用 disableRules 停用（面板或 /gates off）。
+PASS gates_edit list 带预设：预设规则标为「预设」
+PASS gates_edit remove dryRun：展示将删内容
+PASS gates_edit remove 保存：规则消失，调用放行
+PASS gates_edit remove 不存在的 id → 报错
+PASS gates_add 别名仍可用（等同 action=add）
+PASS 全新项目：装前没有 .gate 也没有 pstack
+PASS 自动装：.gate/config.json 与 .agents/skills/pstack/SKILL.md 都出现
+PASS 自动装的 pstack 带 upstream 能力库（60 项）
+PASS 自动装的 SKILL.md 是通用入口（12 条必用原则），不含 canal 业务约束
+PASS 装上即生效：pstack 通用层 5 条规则立即注入 — • 预设 无；规则 5 条（自定义 0）
+PASS 非 Go 项目（没有 go.mod）：回合门禁不开，不逼 go run — • 回合门禁 关（验证正则 /(未设置)/，改动路径 /所有/，每回合最多续 2 次）
+PASS 已有 pstack 的项目不覆盖用户改动
+PASS pstack:false（项目显式拒绝）：不装
+PASS pstack:false：规则 0 条
+PASS pstack:false 对已装 pstack 的项目同样生效（标志在也不注入）
+PASS 有 pstack 没 go.mod：回合门禁关
+PASS 补上 go.mod：回合门禁开（verifyPattern = go run）
+PASS warn 命中 → 放行（next 执行，返回 allow） — {"kind":"allow"}
+PASS 同一项目里 deny 规则照拦 — [canal-gates:d-rm] 不许 rm
+PASS 非法 action（maybe）按 deny（fail-closed） — [canal-gates:bogus] 非法 action 按 deny
+PASS 系统提示：规则标 [warn]，并解释 warn 只记录不拦
+PASS 系统提示：「上一轮触发的 warn」列出命中条目与原因
+PASS 审计记录 ev:warn（可统计灰度命中率）
+PASS gates_edit 接受 action:warn，语义自检照样验证能命中 — 将新增规则 `w-new`：
+{
+  "id": "w-new",
+  "tools": [
+    "bash"
+  ],
+  "commandPattern
+PASS 逃生① git checkout 还原 sys/orm → 放行
+PASS 逃生① git restore/stash 整体还原 → 放行
+PASS 逃生① 对照：继续往 sys/orm 写 → 仍拦 orm-readonly
+PASS 逃生② rm 删掉 _test.go → 放行
+PASS 逃生② 对照：新建 _test.go → 仍拦 no-test-files
+PASS 逃生③ write 恢复模板 → 放行
+PASS 逃生③ 对照：patch 删模板 → 仍拦 tmpl-keep-patch
+PASS 逃生④ edit 删掉 ContextID 行 → 放行（addedPattern 只看新增行）
+PASS 逃生④ 对照：再加 ContextID → 仍拦 no-redundant-identity
+PASS 逃生⑤ 新会话改 .go 被拦，但 reason 指出路（先读 pstack） — [canal-gates:pstack-first] 开发前先读 pstack：用 skill 工具加载 pstack，
+PASS 逃生⑤ 读了 pstack 后：read-before-patch 接着指出路（先读目标） — [canal-gates:read-before-patch] 改代码前先用 read 读过目标文件（pstack §6
+PASS 逃生⑤ 两步都做了 → 放行
+PASS 逃生⑥ edit 已存在文件没读 → 拦（补漏）
+PASS 逃生⑥ write 覆盖已存在文件没读 → 拦（补漏）
+PASS 逃生⑥ write 新建文件 → 放行（新建豁免）
+PASS 逃生⑦ warn 触发后系统提示列出
+PASS 逃生⑦ 删掉规则后 warn 提醒一起清掉
+PASS 注册了 fs/delete-intent 守卫
+PASS fs/delete 删模板 → 拦 tmpl-keep-patch（argsPattern 认 Delete File） — [canal-gates:tmpl-keep-patch] dev/tmpl/tmpl.go.tmpl 必须存在且不可删
+PASS fs/delete 拒绝带结构化标记 layer=fs-intent
+PASS fs/delete 删 sys/orm → 拦 orm-readonly（applyToDelete:true） — [canal-gates:orm-readonly] sys/orm 源码只读（已设计好的基础，不删改/重写；AGENT
+PASS fs/delete 删 _test.go → 放行（修复逃生：路径规则不管删除）
+PASS fs/delete 删普通文件 → 放行
+PASS fs/write 写 _test.go → 仍拦 no-test-files（write 不受 deleteMode 影响）
+PASS verdict：deny 的稳定码 deny.<ruleId>，mode=tool — {"code":"deny.d-x","decision":"deny","ruleId":"d-x","tool":"bash","mode":"tool","cwd":"/var/folders/fm/0wrb45y50z5884wkm1s328g80000gn/T/canal-gates-verdict.loVrge"}
+PASS verdict：warn 的稳定码 warn.<ruleId>
+PASS verdict：ask 的稳定码 ask.<ruleId>
+PASS verdict：原有 ev 字段保留（向后兼容）
+PASS verdict：判定事件都有 code/decision/mode/cwd（非判定事件不要求 mode） — [{"code":"deny.d-x","decision":"deny","ruleId":"d-x","tool":"bash","mode":"tool","cwd":"/var/folders/fm/0wrb45y50z5884wkm1s328g80000gn/T/canal-gates-verdict.loVrge"},{"code":"warn.w-x","decision":"warn","ruleId":"w-x","tool":"bash","mode":"tool","cwd":"/var/folders/fm/0wrb45y50z5884wkm1s328g80000gn/T/canal-gates-verdict.loVrge"},{"code":"ask.a-x","decision":"ask","ruleId":"a-x","tool":"bash","mode":"tool","cwd":"/var/folders/fm/0wrb45y50z5884wkm1s328g80000gn/T/canal-gates-verdict.loVrge"}]
+PASS verdict：可按稳定码聚合（统计命中率） — deny.d-x ×1
+PASS CLI：干净项目 → 退出码 0 — ✅ inv-clean
+✅ inv-must-exist
+
+全部 2 条不变式通过
+
+PASS CLI：enabled:false 的不变式不跑
+PASS CLI：违规 → 退出码 1，点名不变式与输出行 — ❌ inv-clean：不许 Makefile（1 处）
+     has-makefile
+✅ inv-must-exist
+
+1/2 条不变式未通过
+
+PASS CLI：--json 输出可解析的结构（CI 用），ok=false — {
+  "ok": false,
+  "project": "/var/folders/fm/0wrb45y50z5884wkm1s328g80000gn/T/canal-gates-cli.4wSg
+PASS CLI：--list 只列不跑
+PASS CLI：修好 → 退出码 0
+PASS CLI：--json ok=true 且每条带 ok/lines
+PASS CLI：从子目录向上找 .gate
+PASS CLI：没有 .gate/config.json → 退出码 2（配置错误，不是 0） — 2 找不到 .gate/config.json（从 /var/folders/fm/0wrb45y50z5884wkm1s3
+FAIL CLI：真实 canal 仓库 10 条不变式全过 — ❌ inv-go-md-twin：改了 .go 必须同步同目录同名 .md（结构体/方法用途、用法、验证证据；pstack §5）。（100 处）
+PASS 提示词约定：即使没有规则/预设，系统提示也注入「原话对照」要求
+PASS 提示词约定：回复缺「原话对照」→ 续步，且文案给出格式 — ### 原话对照
+PASS 提示词约定：补了对照表（含 [ ] 未做项，诚实标注）→ 放行
+PASS 提示词约定：纯聊天（无工具调用）→ 不要求
+PASS 提示词约定：对照表在中间 + 条目跨块 → 放行（不依赖标题在前/单块）
+PASS 提示词约定：对照表存在但没有条目 → 续步 — ### 原话对照
+PASS 提示词约定：关掉开关 → 系统提示不注入
+PASS 提示词约定：关掉开关 → 回合末不验收
+PASS Host GET：preset:none 也返回 pstack 通用层 5 条规则（含完整条件）
+PASS Host GET：所有项目都返回 pstack 能力匹配表（always 12 条 + 规则 44 条，覆盖上游全部 60 个 skill）
+PASS Host GET：列出所有预设来源（可安装 testpreset 带 fromName） — [{"id":"testpreset","from":"/var/folders/fm/0wrb45y50z5884wkm1s328g80000gn/T/canal-gates-hostroute.54anQA/donor","fromName":"donor"}]
+PASS Host PUT：选可安装预设保存 → 安装进本项目并写配置
+PASS Host GET：安装后本地目录有规则/不变式/完整条件（切换预览不再丢）
+PASS Host PUT：不存在的预设被拒绝且不写配置
+PASS PE 基线：自定义规则命中 — 会被拦（1 条命中，第一条生效）：
+- [deny] hot-probe：hot 规则
+PASS PE 面板保存成功（去掉 rule）
+PASS PE 保存 → GET 读回 后，gates_test 必须立刻不再命中旧规则 — 不会被拦：没有规则命中。
+PASS PE 再次保存（无 GET）后新规则立刻生效 — 会被拦（1 条命中，第一条生效）：
+- [deny] hot-probe2：hot2
+PASS pstack check：读上游清单并报告当前/上游版本（真实 HTTP 127.0.0.1） — pstack（/var/folders/fm/0wrb45y50z5884wkm1s328g80000gn/T/canal-gates-pstack-wire.zwWa5G）：当前 未安装；上游 9.9.9。有新版本：/gates pstack update
+PASS pstack 子命令：未知子命令给用法提示 — 用法：/gates pstack check | update [--dry-run]（当前 pstack：未安装）
+PASS pstack update --dry-run：报告目标版本且不写入（没装 pstack 的项目不会擅自安装） — pstack dry-run：当前 未安装，上游 9.9.9 → 将更新到 9.9.9（未写入）
+
+298 PASS / 1 FAIL
+找不到 .gate/config.json（从 /var/folders/fm/0wrb45y50z5884wkm1s328g80000gn/T/canal-gates-cli-none.GLTtQL 向上找）。先让 canal-gates 在这个项目里初始化，或手写一份。
+
+[FAIL] selftest/smoke.mjs: exit=1
+
+$ selftest/smoke-invariants.mjs
+PASS addedPattern：上下文(old_string)里出现 context_id 不误伤
+PASS addedPattern：新增代码行写 ContextID → 拒
+PASS addedPattern：新增的注释行提到 context_id 不误伤
+PASS no-raw-dml：旧代码里的 expr.Raw 被替换掉 → 不误伤
+PASS no-raw-dml：新增 expr.Raw( → 拒
+PASS no-raw-dml：新增 meta.Raw( → 拒
+PASS no-redundant-identity：DDL 里新增 context_id 列 → 拒
+PASS pstack-first：没读 pstack 就改 .go → 拒 — [canal-gates:pstack-first] 开发前先读 pstack：用 skill 工具加载 pstack，
+PASS pstack-first：改 README.md 不受影响
+PASS pstack-first：skill 加载 pstack 后放行
+PASS pstack-first：非 canal 仓库不受影响
+PASS read SKILL.md 也算读过 pstack（这条是被 no-test-files 拒的）
+PASS pstack-first：只读 upstream 能力不等于读过入口 SKILL.md
+PASS read-before-patch：读过 A 不能改已存在的 B
+PASS read-before-patch：读过目标文件后放行
+PASS no-fixture-in-repo：events/verify/ticket.go → 拒 — [canal-gates:no-fixture-in-repo] 验证夹具/探针不进仓库：放 /tm
+PASS no-fixture-in-repo：models/verify/row.go → 拒 — [canal-gates:no-fixture-in-repo] 验证夹具/探针不进仓库：放 /tm
+PASS no-fixture-in-repo：sys/webservice/verify_handler.go → 拒 — [canal-gates:no-fixture-in-repo] 验证夹具/探针不进仓库：放 /tm
+PASS no-fixture-in-repo：apps/flow/probe_x.go → 拒 — [canal-gates:no-fixture-in-repo] 验证夹具/探针不进仓库：放 /tm
+PASS no-fixture-in-repo：docs/verification 下的归档不误伤
+PASS no-fixture-in-repo：/tmp 外部探针不误伤
+PASS 不变式：仓库干净 → 不续步
+PASS 不变式：sys/orm 被改（模拟 bash）→ 续步并点名 inv-orm-untouched — - inv-orm-untouched：sys/orm 不许改动（git status -- sys/orm 有输出）。还原它。（1 处，如： M sys/orm/a.go）
+PASS 不变式：恢复 sys/orm 后同一回合不再续步
+PASS 不变式：新 .go 缺同名 .md → 续步并点名文件 — - inv-go-md-twin：改了 .go 必须同步同目录同名 .md（结构体/方法用途、用法、验证证据；pstack §5）。（1 处，如：缺 sys/core/flow/y.go.md）
+PASS 不变式：补上 .md 后放行
+PASS 不变式：注释里的 context_id 不算违规（.go 与 .md 同步改动） — - inv-go-md-twin：改了 .go 必须同步同目录同名 .md（结构体/方法用途、用法、验证证据；pstack §5）。（1 处，如：缺 sys/core/flow/y.go.md）
+PASS 不变式：flow 里新增 ParentID → 续步并点名 inv-no-redundant-identity — - inv-no-redundant-identity：新增代码/DDL 里出现冗余身份列（context_id/run_id/relation_id/ParentID/sys_flow_instances/sys_event_instances_waiting；sys/category 的 parent_id 不在此列）。（1 处，如：./sys/core/flow/y.go:2:type Inst struct{ ParentID int64 }）
+PASS 不变式：修掉 ParentID 但留下 _test.go → 续步点名 inv-no-test-files — - inv-no-test-files：仓库不留 _test.go；验收必须用仓库外的真实 go run 程序（pstack §4）。（1 处，如：./sys/core/flow/z_test.go）
+PASS 不变式：/gates off <id> 后该条不再检查
+PASS 不变式：ectx 里新增 ContextID → 续步并点名 — - inv-go-md-twin：改了 .go 必须同步同目录同名 .md（结构体/方法用途、用法、验证证据；pstack §5）。（1 处，如：缺 sys/ectx/e.go.md）
+PASS /gates 报告列出不变式与上次检查 — • 回合末不变式 10 条；上次检查 2:54:24 AM 未通过：`inv-go-md-twin`、`inv-no-redundant-identity`
+PASS 回合门禁：写进仓库又删掉的探针不算改动（不要求验证） — - inv-go-md-twin：改了 .go 必须同步同目录同名 .md（结构体/方法用途、用法、验证证据；pstack §5）。（1 处，如：缺 sys/ectx/e.go.md）
+PASS 不变式：只有 bash 调用、无写入记录，仍检查并抓到 sys/orm 被改 — - inv-orm-untouched：sys/orm 不许改动（git status -- sys/orm 有输出）。还原它。（1 处，如： M sys/orm/a.go）
+PASS 不变式：别的会话的 GOCACHE 残留不算本轮（onlyIfCommand 归因） — - inv-orm-untouched：sys/orm 不许改动（git status -- sys/orm 有输出）。还原它。（1 处，如： M sys/orm/a.go）
+PASS 不变式：本轮碰过 GOCACHE 且基线后有新残留 → 续步点名 inv-gocache-clean — - inv-gocache-clean：GOCACHE / go-build 临时目录没清理（pstack §5：每轮放临时目录，跑完删除）。（1 处，如：/tmp/canal-go.cg-selftest-probe）
+PASS 不变式：go-build 临时目录残留也点名 inv-gocache-clean — - inv-gocache-clean：GOCACHE / go-build 临时目录没清理（pstack §5：每轮放临时目录，跑完删除）。（1 处，如：/var/folders/fm/0wrb45y50z5884wkm1s328g80000gn/T//go-build-cg-selftest-probe）
+PASS 真实 canal 仓库：7 条预设不变式评估完成且不续步（1336ms）
+PASS 真实 canal 仓库未被测试改动
+PASS 模板：存在时 inv-tmpl-exists 无输出
+PASS 模板：删除后 inv-tmpl-exists 报 missing
+PASS 模板：恢复后 inv-tmpl-exists 重新无输出
+PASS 分层：合规快照（父子/兄弟、apps→kernelapi）无输出
+PASS 分层：helper→manifest（向上）、sys→models、web→jsonapi（向上）、apps→models 全部抓到 — 依赖方向：apps 绝不直接使用 models（apps/flow/c.go → models） | 依赖方向：sys 内部向上依赖（sys/helper/h.go → sys/manifest） | 依赖方向：sys 不得 import apps/events/models（sys/helper/h.go → models） | 依赖方向：sys 内部向上依赖（sys/webservice/web/w.go → sys/webserv
+PASS DDL-in-Go：框架代码里出现 CREATE TABLE → 有输出
+PASS DDL-in-Go：CREATE INDEX / UNIQUE INDEX 与大小写 → 有输出
+PASS DDL-in-Go：注释里的 CREATE TABLE 不误报
+PASS DDL-in-Go：移除后重新无输出
+PASS Raw：磁盘上出现 expr.Raw( → 有输出
+PASS Raw：磁盘上出现 meta.Raw( → 有输出
+PASS Raw：整行注释里的 Raw 不误报
+PASS Raw：移除后重新无输出
+PASS 布局：干净仓库 → 无输出（不变式输出里不能有信息行，否则被当违规）
+PASS 布局：main.go 入口不算平级包；根目录其它 Go 文件 → 点名 root:
+PASS 布局：根目录非 main.go 的 Go 文件 → root: 点名 — root: cmd_extra.go
+PASS 布局：新增 Makefile → 有输出
+PASS 布局：bin/ 下包装 go run 的脚本 → 点名 go-wrapper — Makefile | go-wrapper: bin/launch.sh
+PASS 布局：只是提到 go、不包装命令的脚本 → 不算
+PASS 布局：scripts/ 的项目脚本不被根/bin 专用检查误伤
+PASS 布局：移除 Makefile 与包装脚本后恢复干净
+PASS 引擎：违规已在基线内 → 不续步
+PASS 引擎：bash 新增了向上依赖 → 续步点名 inv-import-boundary — steers=1 [canal-gates] 回合末检查未通过（这是对仓库真实状态的检查，不是文字提醒）： | - inv-import-boundary：依赖方向违规：sys 不 import apps/events/models；apps 不直接用 models；同级不向上依赖。见 check-layering.mjs 的层级表。（1 处，如：依赖方向：sys 内部向上依赖（sys/helper/h3.go → sys/manifest）） | 修好再结束。（第 1/2 次提醒）
+PASS 插件中途重载：没有基线的新不变式本轮跳过，不误报
+PASS 下一回合：已有违规在基线内 → 不续步
+PASS 下一回合：真正新增的违规 → 续步点名 inv-no-raw-dml — - inv-no-raw-dml：新增代码用了 expr.Raw/meta.Raw：DML 只走 ORM 链（AGENTS.md）。（1 处，如：./sys/r2.go:5:var _ = expr.Raw("now()")）
+
+65 PASS / 0 FAIL
+
+[PASS] selftest/smoke-invariants.mjs: exit=0
+
+$ selftest/gate-matrix.mjs
+PASS rule no-test-files → deny；安全 read → allow；执行前返回
+PASS rule pstack-first → deny；安全 read → allow；执行前返回
+PASS rule verify-before-commit → deny；安全 read → allow；执行前返回
+PASS rule commit-needs-consent → ask；安全 read → allow；执行前返回
+PASS rule read-before-patch → deny；安全 read → allow；执行前返回
+PASS rule orm-readonly → deny；安全 read → allow；执行前返回
+PASS rule tmpl-keep-patch → deny；安全 read → allow；执行前返回
+PASS rule tmpl-keep-rm → deny；安全 read → allow；执行前返回
+PASS rule no-raw-dml → deny；安全 read → allow；执行前返回
+PASS rule no-redundant-identity → deny；安全 read → allow；执行前返回
+PASS rule no-fixture-in-repo → deny；安全 read → allow；执行前返回
+PASS inv-no-test-files → 真实 shell/turn-stopping 触发；修复后不续步
+PASS inv-go-md-twin → 真实 shell/turn-stopping 触发；修复后不续步
+PASS inv-gocache-clean → 真实 shell/turn-stopping 触发；修复后不续步
+PASS inv-orm-untouched → 真实 shell/turn-stopping 触发；修复后不续步
+PASS inv-tmpl-exists → 真实 shell/turn-stopping 触发；修复后不续步
+PASS inv-no-redundant-identity → 真实 shell/turn-stopping 触发；修复后不续步
+PASS inv-import-boundary → 真实 shell/turn-stopping 触发；修复后不续步
+PASS inv-repo-layout → 真实 shell/turn-stopping 触发；修复后不续步
+PASS inv-no-ddl-in-go → 真实 shell/turn-stopping 触发；修复后不续步
+PASS inv-no-raw-dml → 真实 shell/turn-stopping 触发；修复后不续步
+PASS turn-gate → 未验证/vet/echo 均续步；真实 go run 输出 canal-gates-go-run-ok 后不续步
+
+22 PASS / 0 FAIL（11 条工具门禁 + 10 条回合末门禁 + 回合门禁；审计 id 齐全）
+
+[PASS] selftest/gate-matrix.mjs: exit=0
+
+$ selftest/pstack-all-skills.mjs
+PASS pstack 上游 skill 目录存在且（当前）为 60 个 — 实际 60 个：/Users/code/Desktop/Project/dsh-plugins/canal-gates/.agents/skills/pstack/upstream/skills
+PASS 每个 skill 都有触发提示词（测试表覆盖全部 skill） — 缺：；多余：
+PASS 自动匹配覆盖 60/60：always ∪ rules.skills = 上游全部 skill — 覆盖 60/60；未覆盖：无
+PASS 每条 rule 的 pattern 都是合法 JS 正则
+PASS 每条 rule 的 skills 都是上游存在的 skill（防改名后静默漏匹配）
+PASS 所有 rule 的 label/skills 非空
+PASS skill 自动注入：architect
+PASS skill 自动注入：arena
+PASS skill 自动注入：automate-me
+PASS skill 自动注入：benchmark-checklist
+PASS skill 自动注入：blast-radius
+PASS skill 自动注入：bro
+PASS skill 自动注入：correct
+PASS skill 自动注入：create-formal-verification-skill
+PASS skill 自动注入：create-verification-skill
+PASS skill 自动注入：figure-it-out
+PASS skill 自动注入：how
+PASS skill 自动注入：in-your-own-words
+PASS skill 自动注入：interrogate
+PASS skill 自动注入：ketchup
+PASS skill 自动注入：ketchup-video
+PASS skill 自动注入：maintain-formal-verification-skill
+PASS skill 自动注入：maintain-verification-skill
+PASS skill 自动注入：make-bot-ui
+PASS skill 自动注入：no-comments
+PASS skill 自动注入：no-prose
+PASS skill 自动注入：poteto-help
+PASS skill 自动注入：poteto-mode
+PASS skill 自动注入：principle-attack-the-premise
+PASS skill 自动注入：principle-boundary-discipline
+PASS skill 自动注入：principle-build-the-lever
+PASS skill 自动注入：principle-encode-lessons-in-structure
+PASS skill 自动注入：principle-exhaust-the-design-space
+PASS skill 自动注入：principle-experience-first
+PASS skill 自动注入：principle-explain-the-number
+PASS skill 自动注入：principle-fix-root-causes
+PASS skill 自动注入：principle-foundational-thinking
+PASS skill 自动注入：principle-guard-the-context-window
+PASS skill 自动注入：principle-laziness-protocol
+PASS skill 自动注入：principle-make-operations-idempotent
+PASS skill 自动注入：principle-migrate-callers-then-delete-legacy-apis
+PASS skill 自动注入：principle-minimize-reader-load
+PASS skill 自动注入：principle-model-the-domain
+PASS skill 自动注入：principle-never-block-on-the-human
+PASS skill 自动注入：principle-outcome-oriented-execution
+PASS skill 自动注入：principle-prove-it-works
+PASS skill 自动注入：principle-redesign-from-first-principles
+PASS skill 自动注入：principle-separate-before-serializing-shared-state
+PASS skill 自动注入：principle-sequence-verifiable-units
+PASS skill 自动注入：principle-subtract-before-you-add
+PASS skill 自动注入：principle-test-behavior-not-implementation
+PASS skill 自动注入：principle-type-system-discipline
+PASS skill 自动注入：recall
+PASS skill 自动注入：reflect
+PASS skill 自动注入：reframe
+PASS skill 自动注入：setup-pstack
+PASS skill 自动注入：sharpen
+PASS skill 自动注入：show-me-your-work
+PASS skill 自动注入：statechart
+PASS skill 自动注入：swarm
+PASS skill 自动注入：tdd
+PASS skill 自动注入：teach
+PASS skill 自动注入：technical-writing
+PASS skill 自动注入：typescript-best-practices
+PASS skill 自动注入：unslop
+PASS skill 自动注入：why
+PASS 60 个 skill 的全文都能通过 readSkill 读到（非空、且去掉了 frontmatter）
+PASS 每个 skill 的全文只注入一次（always 命中不重复命中）
+PASS 误匹配反例：create-formal-verification-skill 不应被「帮这个模块补一段使用说明」触发
+PASS 误匹配反例：create-verification-skill 不应被「把这个按钮的文字改成提交」触发
+PASS 误匹配反例：ketchup 不应被「把首页标题字号调大一点」触发
+PASS 误匹配反例：maintain-verification-skill 不应被「给登录流程补一个空密码校验」触发
+PASS 误匹配反例：poteto-help 不应被「把登录页面的配色改成深色」触发
+PASS 误匹配反例：poteto-mode 不应被「给这个按钮加一个 loading 图标」触发
+PASS 误匹配反例：setup-pstack 不应被「把接口超时时间改成 30 秒」触发
+PASS 误匹配反例：statechart 不应被「给这个函数加一个空值判断」触发
+PASS 误匹配反例：tdd 不应被「把数据库连接重试次数改成 3 次」触发
+PASS 误匹配反例：typescript-best-practices 不应被「把这段文案改得更简洁」触发
+PASS 误匹配反例：unslop 不应被「优化一下这个排序算法」触发
+PASS 误匹配反例：arena 不应被「把这两个数组排序一下」触发
+PASS index 模式：只注入索引，不注入任何 SKILL.md 全文 — ### pstack 能力（按本条提示词自动注入；原文里的 Claude Code 适配说明只适用于 Claude Code，在 DSH 里按本仓库的工具名理解
+PASS off 模式：不注入任何 pstack 能力
+PASS projectSkillIndex 扫到全部 60 个 skill 且有 description — 60 个
+PASS matchPstackCapabilities 纯函数：按规则顺序命中并去重 — [{"name":"a","label":"L"},{"name":"b","label":"L"}]
+PASS matchPstackCapabilities：空提示词返回空
+PASS matchPstackCapabilities：非法正则被跳过不中断其它规则
+
+86 PASS / 0 FAIL
+
+[PASS] selftest/pstack-all-skills.mjs: exit=0
+
+$ selftest/pstack-sync.mjs
+PASS compareVersions 0.15.9 < 0.15.51
+PASS compareVersions 1.0.0 > 0.99.99
+PASS compareVersions 相等返回 0
+PASS compareVersions 容忍前缀 v、build 元数据与 prerelease
+PASS 导出所需 API 与常量
+PASS 读取本仓库 pstack/upstream/plugin.json 版本为 0.15.51
+PASS readPstackVersion 对不存在目录返回 null
+PASS inspectPstackInstall 未安装临时项目 → installed=false/version=null
+PASS inspectPstackInstall 已安装临时项目 → version=0.15.51
+PASS defaultCacheDir 使用 DSH_HOME/canal-gates/pstack-cache
+PASS defaultCacheDir 尊重 CANAL_GATES_PSTACK_CACHE_DIR
+PASS 内置模板版本可读（0.15.51）
+PASS ensurePstackReceipt 项目无 pstack → missing
+PASS ensurePstackReceipt write=false → eligible 且不写回执
+PASS ensurePstackReceipt 模板副本（仅改 SKILL.md）→ written，回执哈希与版本正确
+PASS ensurePstackReceipt 已有回执 → exists 且不重写
+PASS ensurePstackReceipt 上游文件与模板不一致 → modified 且不写回执
+PASS ensurePstackReceipt 文件集合多出文件 → modified 且不写回执
+PASS ensurePstackReceipt 没有模板 → modified 且不写回执
+PASS CANAL_GATES_PSTACK_MANIFEST_URL 生效且返回 {version,manifest}
+PASS checkUpstream 支持 base64 包装的 manifest
+PASS checkUpstream 非 2xx 抛清晰错误（含 HTTP 404）
+PASS 首次安装旧版 0.15.51：applySnapshot updated 且保留已有 SKILL.md
+PASS 首次安装写回执：schema=1、version=0.15.51、排除 SKILL.md/回执本身
+PASS 首次安装回执 files 与实际文件哈希一致
+PASS checkAndUpdatePstack 更新临时项目 0.15.51 → 0.15.52
+PASS 更新后 upstream 版本为 0.15.52
+PASS 更新后文件内容变化：alpha 改变且新增 gamma
+PASS 更新后旧文件 obsolete.md 被移除
+PASS 更新后 SKILL.md 原样保留（未被上游同名文件覆盖）
+PASS 更新后回执写入 schema=1 / version=0.15.52
+PASS 更新后回执 files 与实际文件哈希一致，且不含 SKILL.md/gamma 缺失校验
+PASS 缓存目录 <cacheDir>/0.15.52 写入已校验快照
+PASS 解压后清理 .git/.DS_Store（缓存与项目均无）
+PASS 安装后无 staging/backup 残留
+PASS 真实 HTTP 到 127.0.0.1 收到 manifest + archive 各一次
+PASS 每个网络请求都带 AbortSignal 与 Accept 头
+PASS applySnapshot 同版本幂等返回 unchanged 且文件不变
+PASS planUpdate 同版本 → none；项目更新 → none
+PASS 再次检查：status none 且不下载 archive
+PASS 缓存命中：第二个项目更新成功且不重复下载 archive
+PASS 缓存命中更新后版本正确且保留 SKILL.md
+PASS planUpdate 未安装项目 → skipped/not-installed
+PASS checkAndUpdatePstack 未安装项目 → skipped/not-installed 且不创建 .agents
+PASS CANAL_GATES_PSTACK_ARCHIVE_URL / SUBDIR / CACHE_DIR 生效
+PASS planUpdate 旧版本项目 → update
+PASS manifest 0.15.53 但 tar 是 0.15.52 → status error 且错误说明版本不符
+PASS 版本不符时项目完全原样未改
+PASS 版本不符时不写缓存快照、无 temp 残留
+PASS 损坏 tar.gz 抛清晰错误且不产生缓存/残留
+PASS 哈希不符 → skipped reason=modified，当前版本保持 0.15.51
+PASS 哈希不符时项目文件/回执完全原样
+PASS 新版本快照留在缓存目录供手动合并
+PASS 无回执且已有安装文件 → skipped reason=modified 且项目原样
+PASS 无回执跳过时复用已缓存的新版本快照
+PASS 回执外新增文件 → skipped reason=modified 且项目原样
+PASS ../ 路径穿越成员被拒绝
+PASS 绝对路径成员被拒绝
+PASS 恶意 tar 未被解压到缓存或目标路径，无临时残留
+PASS 替换失败抛错并完成回滚（错误含 injected 与 rolled back）
+PASS 回滚后项目文件/回执/版本与旧版 0.15.51 完全原样
+PASS 回滚后无 backup/staging 残留，且执行了 backup → 替换失败 → 回滚 rename
+PASS 错误快照目录返回错误且项目不被破坏
+PASS applySnapshot 拒绝快照版本与目标版本不符且项目原样
+PASS 延迟启动：返回时未立即检查/回调
+PASS 首次周期检查回调：已是最新 → status none
+PASS stop() 后定时器不再请求/回调
+PASS auto=false 不启动定时器
+PASS CANAL_GATES_PSTACK_AUTO=0 不启动定时器
+PASS intervalMs<=0 不启动定时器
+PASS 定时器 unref()：只启动长周期更新器的子进程能立即自然退出
+PASS CANAL_GATES_PSTACK_INTERVAL_MS 生效且 auto 默认开启
+
+72 PASS / 0 FAIL
+
+[PASS] selftest/pstack-sync.mjs: exit=0
+
+$ selftest/render-panel.mjs
+PASS 客户端 inject 声明了 apply 里直接用的服务（slots、locale） — ["slots","locale"]
+PASS 注册到 plugins.bundle.config，key = 包名
+PASS 中英文词典都有 meta 之外的完整键 — 186/186
+PASS page 视图渲染成功 — 22131 chars
+PASS 标题 — canal-gates 门禁
+PASS 顶栏一行摘要 — 11 条工具门禁 · 11 条回合末门禁 · 回合门禁开
+PASS 导航：通用 — 通用
+PASS 导航：回合门禁 — 回合门禁
+PASS 导航：续步任务 — 续步任务
+PASS 导航：回合约定 — 回合约定
+PASS 导航：工具门禁 — 工具门禁
+PASS 导航：回合末门禁 — 回合末门禁
+PASS 预设分段控件（选项是项目里的预设 id） — canal
+PASS 自定义约束字段 — 自定义约束
+PASS 自定义约束值显示 — 先写判据
+PASS 控件下只有一行 hint — 每行一条，自动注入系统提示。
+PASS 运行选项开关行 — 门禁自身异常时放行
+PASS pstack 能力注入分组 — 给模型的 pstack 能力
+PASS pstack 能力分段控件 — pstack 能力注入
+PASS pstack 能力三档：自动/仅索引/关闭 — 仅索引
+PASS 原生形态的开关 — role="switch"
+PASS 保存按钮有可见文字 — 保存</button>
+PASS 底部状态行 — 没有未保存的修改
+PASS 长说明默认藏在 ⓘ 里，不和配置混排
+PASS 样式只用主题 token（零硬编码颜色）
+PASS 保存按钮用 DSH 原生 primary 填充 token，不再是隐形的白字
+PASS 分区说明 — 改了代码却没有验证命令，回合不结束。
+PASS 启用开关行 — 启用
+PASS 改动工具字段 — 哪些工具算改动
+PASS 改动工具显示三层合并值 — write, edit, apply_patch
+PASS 验证命令字段 — 验证命令
+PASS 验证正则显示 预设最新合并值 — value="^(?:cd\s+(?:&quot;[^&quot;]+&quot;|&#x27;[^&#x27;]+&#x27;|[^\s;|]+)\s*&amp;&amp;\s*)?(?:[A-Za-z_][A-Za-z0-9_]*=(?:&quot;[^&quot;]*&quot;|&#x27;[^&#x27;]*&#x27;|\$\([^)]*\)|[^\s;&amp;|]+)\s+)*(?:\S+/)?go\s+run(?:\s+[^;|\n]*)?$"
+PASS 改动路径字段 — 改动路径
+PASS 续步次数字段 — 每回合最多续步
+PASS 续步次数显示保存值 — value="3"
+PASS 回合门禁独立页不含任务列表和回合约定表单
+PASS 续步任务页说明 — 回合门禁触发续步时，按顺序发给模型的任务。
+PASS 任务清单分组 — 任务清单
+PASS 新增任务按钮 — 新增续步任务
+PASS 预设任务 id 显示 — go-run-verify
+PASS 显示预设首条任务内容 — 本轮改了 Go/DDL 但没有真实 go run
+PASS 任务行 data 属性 — data-cg-task-id="go-run-verify"
+PASS 任务行自带启用开关 — role="switch"
+PASS 任务行编辑按钮 — >编辑</button>
+PASS 任务行删除按钮 — >删除</button>
+PASS 续步任务独立页与其他列表一致（紧凑行而非行内输入框）
+PASS 回合约定页说明 — 回合开始前给 AI 的必做清单
+PASS 回合约定分组 — 约定清单
+PASS 新增回合约定按钮 — 新增回合约定
+PASS 回合约定独立页不含回合门禁参数和任务列表
+PASS Tab：预设门禁（pstack） (5) — 预设门禁（pstack） (5)
+PASS Tab：自定义门禁 (7)（canal 项目预设 6 + 用户 1） — 自定义门禁 (7)
+PASS 预设 Tab 列出 pstack 派生门禁 — no-test-files
+PASS 已停用的 pstack 预设门禁仍列出 — commit-needs-consent
+PASS pstack 预设 ask 显示为转审批 — 转审批
+PASS pstack 预设门禁带来源标签 — pstack 预设
+PASS 预设 Tab 只渲染 pstack 预设（不含 canal 项目预设/用户自定义、不显示新增按钮、5 条不加筛选框）
+PASS 自定义 Tab 列出项目预设（canal）的门禁 — orm-readonly
+PASS 项目预设门禁的原因照常显示 — sys/orm 源码只读
+PASS 自定义 Tab 列出用户自己写的门禁 — no-touch-docs
+PASS 自定义 7 条超过 6 条有筛选框 — 筛选 id 或说明
+PASS 自定义 Tab 有新增按钮 — >新增工具门禁</button>
+PASS 自定义 Tab 不渲染 pstack 预设门禁（不用往下翻）
+PASS 停用的 pstack 预设门禁标成已停用
+PASS 门禁行是紧凑的：原因只在行内出现一次（另一次是截断行的 title 提示），展开详情默认不渲染
+PASS Tab：回合末预设门禁（pstack） (3) — 预设门禁（pstack） (3)
+PASS 预设 Tab 列 pstack 不变式 — inv-go-md-twin
+PASS 比较方式标签 — 绝对
+PASS 预设 Tab 不列项目预设/用户自定义不变式
+PASS 自定义 Tab 列项目预设（canal）的不变式 — inv-tmpl-exists
+PASS 自定义 Tab 列用户自定义不变式 — inv-no-makefile
+PASS 自定义门禁计数：canal 7 + 用户 1 — 自定义门禁 (8)
+PASS 自定义 Tab 新增不变式按钮 — 新增回合末门禁
+PASS 自定义 Tab 不渲染 pstack 预设不变式
+PASS summary 视图给一行摘要 —  11 条工具门禁 · 11 条回合末门禁 · 回合门禁开 
+PASS 注册到 conversation.composer.dock（输入框下方状态栏） — {"name":"conversation.composer.dock","id":"canal-gates","order":2000,"locale":"canal-gates.settings"}
+PASS 状态栏入口渲染出按钮（SSR 无会话 cwd：读取中占位，真实条数由下方交互测试覆盖） —  正在读取配置… 
+PASS 状态栏药丸自带样式（弹层没打开时也有）
+PASS 列表卡片保持水平 16px 并补上下留白
+PASS 分段控件选中样式使用实际 aria-checked
+PASS 状态栏入口点开完整编辑器（无 DOM 时内联，浏览器里独立 root） — 34657 chars ::  正在读取配置… canal-gates 门禁 0 条工具门禁 · 0 条回合末门禁 · 回合门禁关 通用 回合门禁 续步任务 0 回合约定 0 工具门禁 0 回合末门禁 0 正在读取配置… 
+PASS 弹层关闭 IconBtn 渲染 svg 而非空白按钮
+PASS 弹层外层是编辑器错误边界（弹层出错不连累状态栏入口）
+PASS 静态守卫：普通函数调用的行组件里没有 hook
+PASS 状态栏入口在项目配置不可用时也显示入口（见下方交互场景）
+PASS 没有 form prop 时走 configForms
+PASS 两者都没有时显示读取中而非崩溃
+PASS 只读配置显示只读提示
+PASS 槽位传入不可用占位时，回退到 configForms 里 ready 的表单（线上实际形态） —  canal-gates 门禁 11 条工具门禁 · 10 条回合末门禁 · 回合门禁开 通用 回合门禁 续步任务 1 回合约定 0 工具门禁 11 回合末门禁 10 通用 项目预设、自定义约束与运行选项。保存即对所有会话生效。 项目预设 项目预设 使用预设 不用预设 自定义约束 每行一条，自动注入系统提示。 运行选项
+PASS 不可用时提示没有可用入口 + 解释 + 诊断，且不渲染保存栏
+PASS preset none：pstack 预设门禁照样列出（与项目预设无关），自定义 Tab 可新增 —  run 程序（pstack §4）。 pstack 预设 拒绝 pstack-first 开发前先读 pstack：用 skill 工具加载 pstack，或 read .agents/skills/pstack/SKILL.md（pst
+PASS 没装 pstack 的项目：预设 Tab 空态说明只有 pstack 派生的约定才叫预设门禁 — 库派生的约定（装了 pstack 才有）。项目预设（canal 等）与你自己写的规则/不变式都在「自定义门禁」。 没有未保存的修改 保存 
+PASS 交互：通用分区与 pstack 三档挂载
+PASS 交互：ⓘ 展开
+PASS 交互：ⓘ 收起
+PASS 交互第1轮：回合门禁页只有门禁参数
+PASS 交互第1轮：续步任务页是带开关的紧凑任务行列表
+PASS 交互第1轮：回合约定页只有约定列表
+PASS 交互第1轮：六个页面来回切换不触发 Hook 错误或错误卡片
+PASS 交互第2轮：回合门禁页只有门禁参数
+PASS 交互第2轮：续步任务页是带开关的紧凑任务行列表
+PASS 交互第2轮：回合约定页只有约定列表
+PASS 交互第2轮：六个页面来回切换不触发 Hook 错误或错误卡片
+PASS 交互：工具分区默认预设 Tab 只显示 pstack 预设
+PASS 交互：切自定义 Tab 后显示用户 + 项目预设门禁、不显示 pstack 预设（来回切换不触发 Hook 错误）
+PASS 交互：回合末默认预设 Tab 只显示 pstack 不变式
+PASS 交互：回合末自定义 Tab 显示项目预设 + 用户自定义项
+PASS 交互：canal → none 不隐藏 pstack 能力（能力对所有项目统一）
+PASS 交互：none → 使用预设 后不显示第二层具体预设按钮
+PASS 交互：使用预设 后项目预设生效（canal 规则在自定义门禁里） — 
+.cg{--cg-mono:ui-monospace,SFMono-Regular,Menlo,monospace;display:flex;flex-direction:column;min-width:0;color:var(--dsw-alias-label-primary);font-size:13px;line-height:1.5}
+/* 弹层：Modal / SettingsRoot 的遮罩与面板 */
+.cg-overlay{pointer-events:auto;position:fixed;left:0;top:0;right:0;bottom:0;width:100vw;height:100vh;box-sizing:border-box;z-index:1000;display:flex;align-items:center;justify-content:cen
+PASS 交互：constraints 文本输入
+PASS 交互：failOpen/log 开关真实切换
+PASS 交互：pstack 仅索引 hint
+PASS 交互：pstack 关闭 hint
+PASS 交互：pstack 自动 hint
+PASS 交互：放弃恢复全部草稿并禁用保存
+PASS 保存精确覆盖 constraints/pstackMode/protectGates/failOpen/log — [{"ops":[{"op":"set","path":["constraints"],"value":["one","two"]},{"op":"set","path":["pstackMode"],"value":"index"},{"op":"set","path":["protectGates"],"value":false},{"op":"set","path":["failOpen"],"value":false},{"op":"set","path":["log"],"value":false}],"rev":17}]
+PASS 保存精确覆盖 constraints/pstackMode/protectGates/failOpen/log：状态已保存
+PASS 交互：回合 enabled/modifyTools/verify/modifyPath/max 均已编辑且不显示任务列表
+PASS 保存精确覆盖 turnGate 且不抄入预设 tasks — [{"ops":[{"op":"set","path":["turnGate"],"value":{"maxSteersPerTurn":7,"enabled":false,"modifyTools":["bash","read"],"verifyPattern":"node verify","modifyPathPattern":"\\.ts$"}}],"rev":17}]
+PASS 保存精确覆盖 turnGate 且不抄入预设 tasks：状态已保存
+PASS 线上回归：saved.value 含空 tasks[] 时显示预设任务行、不报空任务错、徽标为 1
+PASS 线上回归：saved.value 含空 modifyTools[] 时仍显示预设工具
+PASS 无自定义任务时显示空态与「新增续步任务」入口（无行内裸输入框）
+PASS 点新增进入独立 TaskForm（id 预填建议值）
+PASS 任务内容为空时「确定」禁用并提示
+PASS 非法 id 禁止提交
+PASS 纯空白任务内容禁止提交
+PASS 确定后回到紧凑列表行，且尚未写入配置
+PASS 停用任务行显示停用标记且开关为关、徽标只计启用任务
+PASS 重复 id 禁提交
+PASS 点取消不新增条目
+PASS 列表行开关直接启用任务
+PASS 点内容展开详情（id/顺序/状态）
+PASS 再次点击收起详情
+PASS 编辑进入 TaskForm 并回显原值
+PASS 编辑保持列表顺序
+PASS 删除后只剩一条时删除按钮禁用
+PASS 任务列表保存为结构化 {id,instruction,enabled} 且只动 turnGate — [{"ops":[{"op":"set","path":["turnGate"],"value":{"maxSteersPerTurn":4,"tasks":[{"enabled":true,"id":"task-a","instruction":"先跑真实验证"}]}}],"rev":17}]
+PASS 任务列表保存为结构化 {id,instruction,enabled} 且只动 turnGate：状态已保存
+PASS 保存值不含 message 或 undefined
+PASS 旧 message 迁移为一条任务行（id=task-1，删除禁用）
+PASS 旧 message 编辑后保存为结构化 tasks 且去掉 message — [{"ops":[{"op":"set","path":["turnGate"],"value":{"maxSteersPerTurn":3,"tasks":[{"enabled":true,"id":"task-1","instruction":"edited first"}]}}],"rev":17}]
+PASS 旧 message 编辑后保存为结构化 tasks 且去掉 message：状态已保存
+PASS 字符串 tasks 自动渲染为两行任务对象
+PASS 字符串项开关切换后写出带 enabled 的对象数组 — [{"id":"task-1","instruction":"str a","enabled":false},{"id":"task-2","instruction":"str b","enabled":true}]
+PASS 交互：回合约定独立页空态与新增入口
+PASS 交互：tool 无工具或匹配条件时禁提交
+PASS 交互：tool 非法命令正则禁提交
+PASS 交互：tool 工具复选与 beforeEdit 切换
+PASS 交互：tool 约定进入紧凑列表
+PASS 交互：command 缺少 run 时禁提交
+PASS 交互：command 非法 stdout 正则禁提交
+PASS 交互：command 约定进入列表
+PASS 交互：instruction 说明留空只注入不机械拦截
+PASS 交互：instruction 非法证据正则禁提交
+PASS 交互：instruction 证据正则留空可提交
+PASS 交互：三类回合约定保持新增顺序 — ["check-tool","check-command","check-instruction"]
+PASS 新增回合约定保存为顶层 turnChecks 精确 ops — [{"ops":[{"op":"set","path":["turnChecks"],"value":[{"kind":"tool","enabled":true,"id":"check-tool","instruction":"tool check","commandPattern":"^run","tools":["read"],"beforeEdit":false},{"kind":"command","enabled":true,"id":"check-command","instruction":"command check","pattern":"^ok$","run":"echo ok"},{"kind":"instruction","enabled":true,"id":"check-instruction","instruction":"instruction check"}]}],"rev":17}]
+PASS 新增回合约定保存为顶层 turnChecks 精确 ops：状态已保存
+PASS 交互：回合约定详情展开并显示 id/条件
+PASS 交互：回合约定列表开关启用
+PASS 交互：回合约定列表开关恢复停用
+PASS 交互：编辑回显工具条件与 beforeEdit
+PASS 交互：回合约定 id 不允许与其它条目重复
+PASS 编辑/删除回合约定保存精确顶层 ops — [{"ops":[{"op":"set","path":["turnChecks"],"value":[{"kind":"tool","enabled":false,"id":"check-max","instruction":"edited turn check","commandPattern":"^edited$","argsPattern":"\"args\"","futureField":{"keep":true},"tools":["read"],"beforeEdit":false}]}],"rev":17}]
+PASS 编辑/删除回合约定保存精确顶层 ops：状态已保存
+PASS 交互：编辑保留 enabled/未知字段并清理空正则与 undefined
+PASS 预设 Tab 不渲染自定义行（用户 rule / canal 项目预设都不在）
+PASS 预设 Tab 不带入自定义的筛选词（5 条 pstack 预设全显示，且没有筛选框）
+PASS 切回自定义 Tab 仍保留自己的筛选词
+PASS 生效目录默认全部目录（不显示正则输入框）
+PASS 选「仅当前目录」自动填入当前会话精确目录（无需手写）
+PASS 切「指定目录」允许自定义路径正则
+PASS 切回「全部目录」清空限定条件
+PASS 新增工具门禁保存自动带当前会话目录精确正则 — {"action":"deny","cwdPattern":"^/Users/code/Desktop/Project/dsh-plugins/canal-gates$","id":"scoped-rule","reason":"scoped reason"}
+PASS 含点号/括号/加号的当前目录自动转义为正则精确匹配 — ^/tmp/work\.dir \(1\)\+a$
+PASS 无当前会话目录时不提供「仅当前目录」假入口
+PASS 弹层用 useProjection 的 cwd 向 Host 读项目配置 — ["/auto/current/session","/auto/current/session"]
+PASS 状态栏弹层通过 useProjection 读取 workingDirectory
+PASS 弹层内选「仅当前目录」自动填入 useProjection 返回的目录 — ^/auto/current/session$
+PASS 状态栏药丸依然 active（未抛错）
+PASS 静态守卫：CwdScopeField 一律用 h() 渲染而非普通函数调用
+PASS 交互：筛选命中自定义里的项目预设行
+PASS 交互：筛选无结果显示空态
+PASS 交互：清空筛选恢复全部自定义行、不混入 pstack 预设
+PASS 交互：门禁行展开详情
+PASS 交互：门禁行收起详情
+PASS 项目预设条目在自定义组只读（不可编辑/删除），用户条目可编辑
+PASS 交互：项目预设门禁在自定义组按 disableRules 停用
+PASS 交互：pstack 预设门禁可逐条停用/启用
+PASS 保存精确覆盖 disableRules — [{"ops":[{"op":"set","path":["disableRules"],"value":["orm-readonly"]}],"rev":17}]
+PASS 保存精确覆盖 disableRules：状态已保存
+PASS 交互：自定义 rule 停用
+PASS 交互：自定义 inv 启用
+PASS 保存精确写回自定义 enabled — [{"ops":[{"op":"set","path":["rules"],"value":[{"id":"rule-max","enabled":false,"tools":["write","bash"],"cwdPattern":"^/work$","commandPattern":"^run","pathPattern":"\\.go$","argsPattern":"\"args\"","addedPattern":"TODO","requires":{"tools":["read"],"commandPattern":"^read$","pathPattern":"\\.md$","argsPattern":"\"path\""},"requiresScope":"agent","requiresSamePath":true,"action":"ask","reason":"maximal rule","when":"\\.go$","onlyIfCommand":"go run","futureField":{"keep":[1,2,3]}},{"id":"rule-delete","tools":["read"],"action":"deny","reason":"delete this rule"}]},{"op":"set","path":["invariants"],"value":[{"id":"inv-max","enabled":true,"cwdPattern":"^/work$","when":"\\.go$","onlyIfCommand":"go run","run":"git status --porcelain","compare":"absolute","reason":"maximal invariant","futureField":{"keep":true}},{"id":"inv-delete","run":"echo delete","compare":"baseline","reason":"delete this invariant"}]}],"rev":17}]
+PASS 保存精确写回自定义 enabled：状态已保存
+PASS 交互：仅 id/reason 的无条件 rule 禁止提交
+PASS 交互：rule 非法正则禁止提交
+PASS 交互：rule 非法 id（必须字母/数字开头）禁止提交
+PASS 交互：合法 rule 新增进入列表
+PASS 交互：取消新增 rule 不产生条目
+PASS 保存精确覆盖新增 rules — [{"ops":[{"op":"set","path":["rules"],"value":[{"id":"rule-max","enabled":true,"tools":["write","bash"],"cwdPattern":"^/work$","commandPattern":"^run","pathPattern":"\\.go$","argsPattern":"\"args\"","addedPattern":"TODO","requires":{"tools":["read"],"commandPattern":"^read$","pathPattern":"\\.md$","argsPattern":"\"path\""},"requiresScope":"agent","requiresSamePath":true,"action":"ask","reason":"maximal rule","when":"\\.go$","onlyIfCommand":"go run","futureField":{"keep":[1,2,3]}},{"id":"rule-delete","tools":["read"],"action":"deny","reason":"delete this rule"},{"action":"ask","id":"rule-new","reason":"new rule","commandPattern":"^run"}]}],"rev":17}]
+PASS 保存精确覆盖新增 rules：状态已保存
+PASS 交互：编辑 rule 显示命令条件 — ^run
+PASS 交互：编辑 rule 显示前置路径条件 — \.md$
+PASS maximal rule 编辑/删除后保存不丢隐藏字段 — [{"ops":[{"op":"set","path":["rules"],"value":[{"action":"ask","requiresScope":"agent","id":"rule-max","enabled":true,"tools":["write","bash"],"cwdPattern":"^/work$","commandPattern":"^run","pathPattern":"\\.go$","argsPattern":"\"args\"","addedPattern":"TODO","requires":{"commandPattern":"^read$","pathPattern":"\\.md$","argsPattern":"\"path\"","tools":["read"]},"requiresSamePath":true,"reason":"edited maximal rule","when":"\\.go$","onlyIfCommand":"go run","futureField":{"keep":[1,2,3]}}]}],"rev":17}]
+PASS maximal rule 编辑/删除后保存不丢隐藏字段：状态已保存
+PASS 交互：rule 显式保留 enabled/when/onlyIfCommand/requiresSamePath/未知字段
+PASS 交互：inv 非法 when 正则禁止提交
+PASS 交互：inv 非法 onlyIfCommand 正则禁止提交
+PASS 交互：inv 非法 id 禁止提交
+PASS 交互：合法 inv 新增进入列表
+PASS 交互：取消编辑 inv 保留原值
+PASS 保存精确覆盖新增 invariants — [{"ops":[{"op":"set","path":["invariants"],"value":[{"id":"inv-max","enabled":false,"cwdPattern":"^/work$","when":"\\.go$","onlyIfCommand":"go run","run":"git status --porcelain","compare":"absolute","reason":"maximal invariant","futureField":{"keep":true}},{"id":"inv-delete","run":"echo delete","compare":"baseline","reason":"delete this invariant"},{"compare":"baseline","id":"inv-new","run":"echo new","reason":"new invariant","when":"\\.go$","onlyIfCommand":"go run"}]}],"rev":17}]
+PASS 保存精确覆盖新增 invariants：状态已保存
+PASS 交互：InvariantForm 可编辑 when/onlyIfCommand
+PASS maximal inv 编辑/删除后保存不丢字段 — [{"ops":[{"op":"set","path":["invariants"],"value":[{"compare":"absolute","id":"inv-max","enabled":false,"cwdPattern":"^/work$","when":"\\.(ts|tsx)$","onlyIfCommand":"node verify","run":"git status --porcelain","reason":"edited invariant","futureField":{"keep":true}}]}],"rev":17}]
+PASS maximal inv 编辑/删除后保存不丢字段：状态已保存
+PASS 交互：inv 显式保留 enabled/未知字段并写回新条件
+PASS 交互：mutate=false 同 revision 精确收到 ops — [{"ops":[{"op":"set","path":["constraints"],"value":["changed"]}],"rev":17}]
+PASS 交互：mutate=false 同 revision 反馈与草稿处理
+PASS 交互：revision conflict 精确收到 ops — [{"ops":[{"op":"set","path":["constraints"],"value":["changed"]}],"rev":17}]
+PASS 交互：revision conflict 反馈与草稿处理
+PASS 交互：mutate throw 精确收到 ops — [{"ops":[{"op":"set","path":["constraints"],"value":["changed"]}],"rev":17}]
+PASS 交互：mutate throw 反馈与草稿处理
+PASS 交互：状态栏药丸初始关闭
+PASS 交互：状态栏药丸真实点击打开完整编辑器
+PASS 交互：状态栏弹层真实点击关闭
+PASS 项目通道：面板 GET 时带上会话 cwd — ["GET"]
+PASS 项目通道：读到项目配置后渲染出来（不显示读取中/不可用） — 
+.cg{--cg-mono:ui-monospace,SFMono-Regular,Menlo,monospace;display:flex;flex-dir
+PASS 项目通道：通用页显示项目配置文件路径
+PASS 项目通道：保存走 PUT，不再写 profile（没有 form.mutate） — {"url":"/__canal-gates/config","method":"PUT","body":{"cwd":"/tmp/cg-project-fixture","config":{"preset":"canal","disableRules":[],"rules":[{"id":"no-touch-docs
+PASS 项目通道：PUT 载荷保留其它配置键
+PASS 项目通道：保存后显示已保存
+PASS 统一：顶栏计入 pstack 通用层 5 条工具 + 3 条回合末 — 
+.cg{--cg-mono:ui-monospace,SFMono-Regular,Menlo,monospace;display:flex;flex-direction:column;min-width:0;color:var(--ds
+PASS 统一：preset=none 仍有 pstack 能力注入分组与三档
+PASS 统一：通用页有所有项目都一样的「使用预设 / 不用预设」两个选项
+PASS 统一：工具门禁 Tab 数量=5（pstack 通用层在预设组里）
+PASS 统一：工具门禁不再空列表，5 条 pstack 通用层逐条可见
+PASS 统一：pstack 通用层行带「pstack 预设」标签
+PASS 统一：回合末门禁 Tab 数量=3，3 条 pstack 通用层不变式可见
+PASS 统一：点「使用预设」后不出现第二层具体预设按钮
+PASS 统一：选可安装预设后，保存前提示保存时会安装
+PASS 统一：可安装预设的保存走 PUT，preset=canal — {"url":"/__canal-gates/config","method":"PUT","body":{"cwd":"/tmp/cg-project-none","config":{"preset":"canal","disableRules":[],"rules":[],"invariants":[],"turnChecks":[],"constraints":[],"pstackMode"
+PASS 药丸初始显示 1 条 — 门禁 1 条 · 关
+PASS 弹层保存后药丸计数自动刷新（不用关掉重开） — 门禁 0 条 · 关
+PASS 药丸：项目配置不可用时仍渲染入口并标注配置不可用（源码守卫）
+PASS 弹层：项目配置不可用时给出含会话目录与错误的诊断（源码守卫）
+
+249 PASS / 0 FAIL
+
+[PASS] selftest/render-panel.mjs: exit=0
+
+finished=2026-12-23T18:54:40.768Z
+RESULT FAIL (1 commands)

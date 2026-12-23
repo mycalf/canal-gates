@@ -1,0 +1,7 @@
+# canal-gates bundle patch：只插入插件行。规则来自内置预设（presets.mjs 的 canal），
+# 用户在 profile 的 cordis.patch.yml 里写 id: canal-gates 的覆盖项做增量配置：
+#   preset: canal|none     disableRules: [规则id]     rules: [自己的规则，追加]     turnGate: {只写要改的键}
+# /gates 可查看当前生效规则与拦截统计。
+- insert:
+    - id: canal-gates
+      name: canal-gates

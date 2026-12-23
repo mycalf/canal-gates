@@ -1,0 +1,87 @@
+{
+  "name": "canal-gates",
+  "version": "1.0.0",
+  "description": "Canal Gates — DeepSeek Harness 的通用门禁插件：工具门禁（工具名/路径/命令/新增代码正则 + 前置条件 + deny/ask）、回合门禁（改了代码没验证不许停）、回合末不变式（对仓库真实状态做只读检查）与 pstack 能力注入。门禁配置属于项目（.gate/config.json）；「预设门禁」= pstack 通用 skill 库派生的约定，其余规则都是自定义门禁。输入框下方状态栏的门禁入口、独立 pstack 页、更新页与 Plugins 页都能打开同一编辑器，保存即生效。",
+  "type": "module",
+  "main": "index.mjs",
+  "exports": {
+    ".": "./index.mjs",
+    "./client": "./client.js",
+    "./pstack-capability": "./pstack-capability.mjs",
+    "./pstack-update": "./pstack-update.mjs",
+    "./plugin-update": "./plugin-update.mjs",
+    "./locale/*.json": "./locale/*.json",
+    "./icon": "./icon.svg"
+  },
+  "files": [
+    "index.mjs",
+    "pstack-rules.mjs",
+    "pstack-capability.mjs",
+    "pstack-update.mjs",
+    "plugin-update.mjs",
+    "client.js",
+    "cordis.patch.yml",
+    "locale/*.json",
+    "icon.svg",
+    "docs/DETAIL.md",
+    "README.md",
+    "LICENSE",
+    "pstack-layer.mjs",
+    "pstack/",
+    "bin/"
+  ],
+  "scripts": {
+    "test": "node selftest/run-all.mjs"
+  },
+  "dsh": {
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    },
+    "client": {
+      "platform": "web",
+      "immediately": true,
+      "inject": [
+        "@deepseek-ai/dsh-client-ui-plugin-manager"
+      ]
+    }
+  },
+  "engines": {
+    "node": ">=18.0.0",
+    "dsh": ">=0.3.0-rc.4 <0.5.0"
+  },
+  "peerDependencies": {
+    "@deepseek-ai/cordis": ">=4.0.1 <5",
+    "@deepseek-ai/dsh-tools": ">=0.3.0-rc.2 <0.5.0",
+    "@deepseek-ai/dsh-commands": ">=0.3.0-rc.2 <0.5.0",
+    "@deepseek-ai/dsh-system-prompt": ">=0.3.0-rc.2 <0.5.0"
+  },
+  "peerDependenciesMeta": {
+    "@deepseek-ai/cordis": {
+      "optional": true
+    },
+    "@deepseek-ai/dsh-tools": {
+      "optional": true
+    },
+    "@deepseek-ai/dsh-commands": {
+      "optional": true
+    },
+    "@deepseek-ai/dsh-system-prompt": {
+      "optional": true
+    }
+  },
+  "dependencies": {
+    "@deepseek-ai/schemastery": "~3.20.0"
+  },
+  "license": "SEE LICENSE IN LICENSE",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/mycalf/canal-gates.git"
+  },
+  "homepage": "https://github.com/mycalf/canal-gates#readme",
+  "bugs": {
+    "url": "https://github.com/mycalf/canal-gates/issues"
+  },
+  "bin": {
+    "canal-gates": "./bin/check.mjs"
+  }
+}

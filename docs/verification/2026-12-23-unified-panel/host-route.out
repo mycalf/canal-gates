@@ -1,0 +1,87 @@
+{
+  "project": "canal-gates",
+  "preset": "none",
+  "pstackLayer": {
+    "rules": 5,
+    "invariants": 3
+  },
+  "pstackTable": {
+    "always": 12,
+    "rules": 12
+  },
+  "catalog": null,
+  "catalogs": [],
+  "available": [],
+  "installable": [
+    "canal:canal"
+  ],
+  "uiCounts": {
+    "tool": 5,
+    "eof": 3
+  },
+  "ruleIds": [
+    "no-test-files",
+    "pstack-first",
+    "verify-before-commit",
+    "commit-needs-consent",
+    "read-before-patch"
+  ],
+  "invIds": [
+    "inv-no-test-files",
+    "inv-go-md-twin",
+    "inv-gocache-clean"
+  ]
+}
+{
+  "project": "canal",
+  "preset": "canal",
+  "pstackLayer": {
+    "rules": 5,
+    "invariants": 3
+  },
+  "pstackTable": {
+    "always": 12,
+    "rules": 12
+  },
+  "catalog": {
+    "rules": 6,
+    "invariants": 7,
+    "turnChecks": 0
+  },
+  "catalogs": [
+    "canal"
+  ],
+  "available": [
+    "canal"
+  ],
+  "installable": [],
+  "uiCounts": {
+    "tool": 11,
+    "eof": 10
+  },
+  "ruleIds": [
+    "no-test-files",
+    "pstack-first",
+    "verify-before-commit",
+    "commit-needs-consent",
+    "read-before-patch",
+    "orm-readonly",
+    "tmpl-keep-patch",
+    "tmpl-keep-rm",
+    "no-raw-dml",
+    "no-redundant-identity",
+    "no-fixture-in-repo"
+  ],
+  "invIds": [
+    "inv-no-test-files",
+    "inv-go-md-twin",
+    "inv-gocache-clean",
+    "inv-orm-untouched",
+    "inv-tmpl-exists",
+    "inv-no-redundant-identity",
+    "inv-import-boundary",
+    "inv-repo-layout",
+    "inv-no-ddl-in-go",
+    "inv-no-raw-dml"
+  ]
+}

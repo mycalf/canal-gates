@@ -1,0 +1,6 @@
+node_modules/
+.gate/
+.agents/
+.DS_Store
+*.log
+.ptc-repl-*.js

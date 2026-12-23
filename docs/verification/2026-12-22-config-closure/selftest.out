@@ -1,0 +1,20 @@
+canal-gates verification
+started=2026-12-23T14:59:44.940Z
+node=v25.5.0
+cwd=/Users/code/Desktop/Project/dsh-plugins/canal-gates
+
+
+$ node --check index.mjs
+
+[PASS] node --check index.mjs: exit=0
+
+$ node --check client.js
+
+[PASS] node --check client.js: exit=0
+
+$ node import index.mjs
+import ok
+
+[PASS] node import index.mjs: exit=0
+
+$ selftest/smoke.mjs

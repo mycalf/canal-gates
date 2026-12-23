@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64" role="img" aria-label="canal-gates">
+  <rect x="6" y="14" width="52" height="40" rx="6" fill="none" stroke="#247bbf" stroke-width="4"/>
+  <path d="M18 14v40M28 14v40M36 14v40M46 14v40" stroke="#247bbf" stroke-width="4" stroke-linecap="round"/>
+  <path d="M4 30h56" stroke="#d9480f" stroke-width="5" stroke-linecap="round"/>
+  <circle cx="32" cy="30" r="6" fill="#d9480f"/>
+</svg>

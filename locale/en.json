@@ -1,0 +1,7 @@
+{
+  "meta": {
+    "title": "Canal Gates",
+    "description": "Configurable agent gates: tool rules run before each call (path, command and added-code patterns with preconditions), the turn gate refuses to stop after unverified code changes, and end-of-turn invariants check the real repository state with read-only commands. Ships the Canal preset; the gate pill under the composer and this page both open the visual editor (rules, invariants, custom constraints, turn-gate settings), saved and applied immediately. While gates are on, the pstack constraints and your custom constraints are injected into the system prompt automatically.",
+    "detail": "docs/DETAIL.md"
+  }
+}
